@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>善待自己 · 词汇卡片</title>
+<style>
+:root{--bg:#141010;--card:#221B19;--card2:#2C2321;--ink:#F3EBE2;--soft:#BDB0A4;--red:#E2493B;--redbg:#A8231F;--rule:#3B302C;--teal:#4CB8C0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center}
+header{width:100%;max-width:900px;padding:24px 20px 8px}
+h1{margin:0;font-size:26px;letter-spacing:.04em}
+h1 span{color:var(--red)}
+.sub{color:var(--soft);font-size:14px;margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.seg{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--soft);padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--red);color:#fff}
+.btn{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--red)}
+.btn.on{border-color:var(--red);color:var(--red)}
+main{width:100%;max-width:900px;padding:12px 20px 24px;flex:1;display:flex;flex-direction:column;gap:16px}
+.scene{perspective:1600px;width:100%;min-height:570px;cursor:pointer;outline:none}
+.flip{position:relative;width:100%;min-height:570px;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.scene.back .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;background:var(--card);border:1px solid var(--rule);padding:32px 36px;display:flex;flex-direction:column;overflow:auto}
+.face::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:6px;border-radius:0 6px 6px 0;background:var(--red)}
+.faceB{transform:rotateY(180deg);background:var(--card2)}
+.tag{font-size:13px;color:var(--soft);letter-spacing:.1em}
+.word{font-size:64px;font-weight:900;line-height:1.15;margin-top:10px}
+.py{font-size:24px;color:var(--red);font-weight:700;margin-top:4px}
+.ex{margin-top:auto;padding-top:24px;border-top:1px solid var(--rule)}
+.exlab{font-size:13px;color:var(--soft);letter-spacing:.1em;margin-bottom:8px}
+.exzh{font-size:24px;line-height:1.6}
+.exzh b{color:var(--red)}
+.expy{font-size:17px;color:var(--soft);line-height:1.6;margin-top:6px}
+.hint{text-align:center;color:var(--soft);font-size:13px;margin-top:10px}
+.mean{font-size:30px;font-weight:700;margin-top:8px}
+.mean small{display:block;font-size:16px;font-weight:400;color:var(--soft);margin-top:4px}
+.sec{margin-top:22px}
+.sec h3{margin:0 0 10px;font-size:14px;color:var(--red);letter-spacing:.1em}
+.col{display:flex;flex-wrap:wrap;gap:8px}
+.col span{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:6px 12px;font-size:18px}
+.col span i{font-style:normal;color:var(--soft);font-size:14px;margin-left:6px}
+.idiom{background:var(--bg);border-left:4px solid var(--teal);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.idiom .z{font-size:22px;font-weight:700}
+.idiom .p{font-size:15px;color:var(--teal)}
+.idiom .v{font-size:15px;color:var(--soft);margin-top:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.count{color:var(--soft);font-size:15px}
+.prog{height:4px;background:var(--rule);border-radius:4px;overflow:hidden}
+.prog div{height:100%;background:var(--red);transition:width .3s}
+footer{color:var(--soft);font-size:12px;padding:0 20px 20px;text-align:center}
+.hidepy .expy{visibility:hidden}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bw{font-size:34px;font-weight:900}.bp{font-size:18px;color:var(--red);font-weight:700}
+.btn.sm{padding:6px 12px;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.tabs button{border:1px solid var(--rule);background:transparent;color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.tbody{margin-top:6px}
+.kv{font-size:17px;margin-top:10px;line-height:1.5}.kv span{display:inline-block;min-width:64px;color:var(--red);font-size:14px;font-weight:700}
+.exzh.sm{font-size:21px}
+.err{background:var(--bg);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+.bad{font-size:20px;color:#E58A80;text-decoration:line-through}.good{font-size:22px;color:#8FD3B6;font-weight:700;margin-top:4px}
+.note{font-size:17px;line-height:1.6;background:var(--bg);border-radius:10px;padding:12px 16px}
+.faceB{cursor:default}
+@media (max-width:600px){.word{font-size:48px}.exzh{font-size:20px}.face{padding:24px 22px}.mean{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+<h1>善待自己 <span>·</span> 词汇卡片</h1>
+<div class="sub">点卡片正面或按空格键翻面 · ← → 换卡片 · Bấm thẻ hoặc phím cách để lật</div>
+<div class="bar">
+<div class="seg" id="sets">
+<button data-s="1" class="on">第一组（6）</button>
+<button data-s="2">第二组（5）</button>
+<button data-s="0">全部（11）</button>
+</div>
+<button class="btn" id="shuffle">打乱顺序</button>
+<button class="btn" id="pyBtn">隐藏例句拼音</button>
+</div>
+</header>
+<main>
+<div class="prog"><div id="bar"></div></div>
+<div class="scene" id="scene" tabindex="0" role="button" aria-label="Thẻ từ vựng, bấm để lật">
+<div class="flip">
+<div class="face" id="front"></div>
+<div class="face faceB" id="back"></div>
+</div>
+</div>
+<div class="nav">
+<button class="btn" id="prev">← 上一张</button>
+<span class="count" id="count"></span>
+<button class="btn" id="next">下一张 →</button>
+</div>
+</main>
+<footer>HSK4 专题课 · 自我关怀（Neff, 2023）</footer>
+<script>
+const CARDS=[{"s": 1, "w": "自我关怀", "py": "zìwǒ guānhuái", "hv": "tự ngã quan hoài", "pos": "danh từ / động từ (thuật ngữ tâm lý học)", "ex": "工作出错的时候，与其一直责怪自己，不如学会<b>自我关怀</b>，像安慰朋友一样安慰自己。", "expy": "Gōngzuò chūcuò de shíhou, yǔqí yìzhí zéguài zìjǐ, bùrú xuéhuì zìwǒ guānhuái, xiàng ānwèi péngyou yíyàng ānwèi zìjǐ.", "m": "tự quan tâm, tự trắc ẩn", "mn": "Đối xử với bản thân tử tế như với một người bạn, nhất là khi thất bại.", "gc": "自我 (tự ngã – bản thân) + 关怀 (quan hoài – quan tâm, chăm lo)", "ex2": "<b>自我关怀</b>不是自私，而是在困难的时候也善待自己。", "ex2py": "Zìwǒ guānhuái bú shì zìsī, ér shì zài kùnnan de shíhou yě shàndài zìjǐ.", "col": [["学会自我关怀", "học cách tự quan tâm"], ["练习自我关怀", "luyện tập tự quan tâm"], ["缺乏自我关怀", "thiếu sự tự quan tâm"], ["善待自己", "đối xử tốt với bản thân"]], "ant": [["自我批评", "tự phê phán"]], "cmp": [["自私", "zìsī", "ích kỷ: chỉ nghĩ cho mình, mặc kệ người khác. 自我关怀 vẫn quan tâm người khác."], ["自恋", "zìliàn", "tự luyến: thấy mình giỏi hơn người. 自我关怀 không cần so sánh với ai."]], "err": [["我关怀你。（对朋友）", "我关心你。", "关怀 trang trọng, thường dùng từ trên xuống: 领导关怀员工. Với bạn bè dùng 关心."]], "id": [], "cul": "Ý chính của bài: 像对待朋友一样对待自己 – đối xử với mình như với một người bạn."}, {"s": 1, "w": "自责", "py": "zìzé", "hv": "tự trách", "pos": "động từ", "ex": "这次项目失败不是你一个人的错，你别太<b>自责</b>了，大家都有责任。", "expy": "Zhè cì xiàngmù shībài bú shì nǐ yí ge rén de cuò, nǐ bié tài zìzé le, dàjiā dōu yǒu zérèn.", "m": "tự trách", "mn": "Tự đổ lỗi, tự trách móc bản thân.", "gc": "自 (tự – chính mình) + 责 (trách – như trong 责备, 责任)", "ex2": "她因为没照顾好孩子，一直在<b>自责</b>。", "ex2py": "Tā yīnwèi méi zhàogù hǎo háizi, yìzhí zài zìzé.", "col": [["别太自责", "đừng tự trách quá"], ["深深地自责", "tự trách sâu sắc"], ["陷入自责", "rơi vào tự trách"], ["自责不已", "tự trách mãi không thôi"]], "ant": [["原谅自己", "tha thứ cho bản thân"]], "cmp": [["内疚", "nèijiù", "cảm giác có lỗi (với ai đó). 自责 là hành động mắng chính mình."], ["后悔", "hòuhuǐ", "hối hận: tiếc vì đã làm / chưa làm. 我很后悔没早点儿出发。"]], "err": [["他一直自责自己。", "他一直自责。/ 他一直责怪自己。", "自 đã có nghĩa là \"chính mình\", không thêm 自己 phía sau."]], "id": [["引咎自责", "yǐn jiù zì zé", "nhận hết lỗi về mình và tự trách"]], "cul": ""}, {"s": 1, "w": "安慰", "py": "ānwèi", "hv": "an ủy (an ủi)", "pos": "động từ / danh từ", "ex": "朋友失恋了，我陪她聊了一个晚上，想办法<b>安慰</b>她，可是她还是很难过。", "expy": "Péngyou shīliàn le, wǒ péi tā liáole yí ge wǎnshang, xiǎng bànfǎ ānwèi tā, kěshì tā háishi hěn nánguò.", "m": "an ủi", "mn": "Động từ; cũng làm danh từ: 一点儿安慰 (chút an ủi).", "gc": "安 (an – yên) + 慰 (úy – vỗ về)", "ex2": "他输了比赛，教练拍拍他的肩膀，<b>安慰</b>他说：“下次还有机会。”", "ex2py": "Tā shūle bǐsài, jiàoliàn pāipai tā de jiānbǎng, ānwèi tā shuō: “Xià cì hái yǒu jīhuì.”", "col": [["安慰朋友", "an ủi bạn"], ["安慰自己", "tự an ủi"], ["得到安慰", "nhận được sự an ủi"], ["自我安慰", "tự an ủi (hay mang nghĩa tự huyễn hoặc)"]], "ant": [["指责", "zhǐzé – chỉ trích"]], "cmp": [["鼓励", "gǔlì", "khích lệ: hướng tới việc làm tiếp. 你一定行！"], ["欣慰", "xīnwèi", "vui lòng, yên lòng (thường là cha mẹ, thầy cô): 看到孩子长大了，妈妈很欣慰。"]], "err": [["我安慰对他。", "我安慰他。", "安慰 nhận tân ngữ trực tiếp, không cần 对."]], "id": [["聊以自慰", "liáo yǐ zì wèi", "tạm lấy đó làm điều tự an ủi"]], "cul": ""}, {"s": 1, "w": "宽容", "py": "kuānróng", "hv": "khoan dung", "pos": "tính từ / động từ", "ex": "我们对别人的错误常常很<b>宽容</b>，可是对自己的错误却很严厉，这样其实不公平。", "expy": "Wǒmen duì biérén de cuòwù chángcháng hěn kuānróng, kěshì duì zìjǐ de cuòwù què hěn yánlì, zhèyàng qíshí bù gōngpíng.", "m": "khoan dung, độ lượng", "mn": "Hay đi với cấu trúc 对……很宽容.", "gc": "宽 (khoan – rộng) + 容 (dung – chứa)", "ex2": "好的经理对新员工的错误比较<b>宽容</b>，会给他们时间学习。", "ex2py": "Hǎo de jīnglǐ duì xīn yuángōng de cuòwù bǐjiào kuānróng, huì gěi tāmen shíjiān xuéxí.", "col": [["对……很宽容", "khoan dung với…"], ["宽容别人", "khoan dung với người khác"], ["学会宽容", "học cách khoan dung"], ["宽容的态度", "thái độ khoan dung"]], "ant": [["严厉", "yánlì – nghiêm khắc"], ["苛刻", "kēkè – hà khắc"]], "cmp": [["原谅", "yuánliàng", "tha thứ cho một lỗi cụ thể: 请原谅我。"], ["包容", "bāoróng", "bao dung, chấp nhận sự khác biệt: 包容不同的意见。"]], "err": [["他宽容对别人。", "他对别人很宽容。", "Trật tự: 对 + người + 宽容."]], "id": [["严以律己，宽以待人", "yán yǐ lǜ jǐ, kuān yǐ dài rén", "nghiêm khắc với mình, khoan dung với người"], ["海纳百川，有容乃大", "hǎi nà bǎi chuān, yǒu róng nǎi dà", "biển chứa trăm sông, có bao dung mới lớn lao"]], "cul": ""}, {"s": 1, "w": "孤单", "py": "gūdān", "hv": "cô đơn", "pos": "tính từ", "ex": "刚到新的城市工作的时候，我一个朋友也没有，周末常常一个人在家，觉得特别<b>孤单</b>。", "expy": "Gāng dào xīn de chéngshì gōngzuò de shíhou, wǒ yí ge péngyou yě méiyǒu, zhōumò chángcháng yí ge rén zài jiā, juéde tèbié gūdān.", "m": "cô đơn, lẻ loi", "mn": "Cảm giác một mình, không có ai bên cạnh.", "gc": "孤 (cô – một mình) + 单 (đơn – lẻ)", "ex2": "有家人和朋友在身边，就不会觉得<b>孤单</b>。", "ex2py": "Yǒu jiārén hé péngyou zài shēnbiān, jiù bú huì juéde gūdān.", "col": [["感到孤单", "cảm thấy cô đơn"], ["一个人很孤单", "một mình rất cô đơn"], ["孤孤单单", "lẻ loi một mình"], ["不再孤单", "không còn cô đơn"]], "ant": [["有人陪", "có người bầu bạn"]], "cmp": [["孤独", "gūdú", "cô độc: sâu hơn, có thể là lựa chọn: 享受孤独 (tận hưởng sự cô độc)."], ["寂寞", "jìmò", "trống vắng, buồn tẻ vì thiếu bầu bạn: 一个人过节很寂寞。"]], "err": [["我很孤单一个人。", "我一个人很孤单。", "Cụm \"một mình\" 一个人 đặt trước tính từ."]], "id": [["形单影只", "xíng dān yǐng zhī", "chỉ có mình và cái bóng – lẻ loi một mình"]], "cul": "Liên hệ bài: nhớ rằng 每个人都会遇到困难 giúp ta bớt 孤单."}, {"s": 1, "w": "焦虑", "py": "jiāolǜ", "hv": "tiêu lự", "pos": "tính từ / danh từ", "ex": "下个月就要考HSK了，她每天晚上都很<b>焦虑</b>，担心自己考不过，连觉都睡不好。", "expy": "Xià ge yuè jiù yào kǎo HSK le, tā měitiān wǎnshang dōu hěn jiāolǜ, dānxīn zìjǐ kǎo bu guò, lián jiào dōu shuì bu hǎo.", "m": "lo âu, bồn chồn", "mn": "Lo lắng kéo dài, nặng hơn 担心.", "gc": "焦 (tiêu – cháy, nóng ruột) + 虑 (lự – lo nghĩ, như trong 考虑)", "ex2": "很多三十岁左右的人都有“年龄<b>焦虑</b>”，怕自己还没做到别人期待的事。", "ex2py": "Hěn duō sānshí suì zuǒyòu de rén dōu yǒu “niánlíng jiāolǜ”, pà zìjǐ hái méi zuòdào biérén qīdài de shì.", "col": [["感到焦虑", "cảm thấy lo âu"], ["焦虑不安", "bồn chồn lo âu"], ["缓解焦虑", "giảm bớt lo âu"], ["年龄焦虑", "lo âu về tuổi tác"]], "ant": [["放松", "fàngsōng – thư giãn"], ["平静", "píngjìng – bình tĩnh"]], "cmp": [["担心", "dānxīn", "lo về một việc cụ thể, nhẹ hơn: 我担心明天下雨。"], ["紧张", "jǐnzhāng", "hồi hộp, căng thẳng tức thời: 上台前很紧张。"]], "err": [["我很焦虑他。", "我很担心他。", "焦虑 không nhận tân ngữ chỉ người. Lo cho ai thì dùng 担心."]], "id": [["心急如焚", "xīn jí rú fén", "lòng nóng như lửa đốt"]], "cul": "Từ mới trên mạng: 容貌焦虑 (lo âu về ngoại hình), 育儿焦虑 (lo âu khi nuôi con)."}, {"s": 2, "w": "内疚", "py": "nèijiù", "hv": "nội cứu", "pos": "tính từ", "ex": "因为工作太忙，我已经好几个月没回家看父母了，心里一直觉得很<b>内疚</b>。", "expy": "Yīnwèi gōngzuò tài máng, wǒ yǐjīng hǎo jǐ ge yuè méi huí jiā kàn fùmǔ le, xīnli yìzhí juéde hěn nèijiù.", "m": "áy náy, thấy có lỗi", "mn": "Day dứt vì mình đã làm sai hoặc chưa làm tròn.", "gc": "内 (nội – bên trong) + 疚 (cứu – day dứt)", "ex2": "我对你很<b>内疚</b>，那天不应该对你发脾气。", "ex2py": "Wǒ duì nǐ hěn nèijiù, nà tiān bù yīnggāi duì nǐ fā píqi.", "col": [["感到内疚", "cảm thấy áy náy"], ["内疚感", "cảm giác áy náy"], ["对……很内疚", "áy náy với…"], ["心里内疚", "trong lòng áy náy"]], "ant": [["问心无愧", "wèn xīn wú kuì – lòng không hổ thẹn"]], "cmp": [["惭愧", "cánkuì", "hổ thẹn vì mình kém: 我的中文还不好，很惭愧。"], ["羞愧", "xiūkuì", "xấu hổ về con người mình. Neff: 内疚 = \"tôi đã làm sai một việc\"; 羞愧 = \"tôi là người tệ\"."]], "err": [["我内疚他。", "我对他很内疚。", "内疚 không nhận tân ngữ, dùng 对 + người."]], "id": [["问心有愧", "wèn xīn yǒu kuì", "tự hỏi lòng thấy hổ thẹn"]], "cul": "Liên hệ bài: người tự quan tâm vẫn thấy 内疚 khi sai, nhưng sẵn sàng xin lỗi và sửa hơn."}, {"s": 2, "w": "拖延", "py": "tuōyán", "hv": "tha diên", "pos": "động từ", "ex": "他总是把工作拖到最后一天才做，因为<b>拖延</b>，这个月已经被经理批评了两次。", "expy": "Tā zǒngshì bǎ gōngzuò tuō dào zuìhòu yì tiān cái zuò, yīnwèi tuōyán, zhège yuè yǐjīng bèi jīnglǐ pīpíngle liǎng cì.", "m": "trì hoãn, dây dưa", "mn": "Để việc đến sát hạn mới làm (mang nghĩa xấu).", "gc": "拖 (kéo) + 延 (diên – kéo dài, như trong 延长)", "ex2": "我有严重的<b>拖延</b>症，总是到了最后一个晚上才开始写报告。", "ex2py": "Wǒ yǒu yánzhòng de tuōyánzhèng, zǒngshì dàole zuìhòu yí ge wǎnshang cái kāishǐ xiě bàogào.", "col": [["拖延时间", "kéo dài thời gian"], ["拖延症", "chứng trì hoãn"], ["一再拖延", "trì hoãn hết lần này đến lần khác"], ["不要拖延", "đừng trì hoãn"]], "ant": [["及时", "jíshí – kịp thời"]], "cmp": [["推迟", "tuīchí", "hoãn lại có kế hoạch, trung tính: 会议推迟到下周。"], ["耽误", "dānwu", "làm lỡ, làm chậm trễ: 别耽误了工作。"]], "err": [["会议拖延到下周。（已安排好）", "会议推迟到下周。", "Hoãn có kế hoạch dùng 推迟; 拖延 mang ý dây dưa, không tốt."]], "id": [["今日事今日毕", "jīn rì shì jīn rì bì", "việc hôm nay xong trong hôm nay"]], "cul": "拖延症 là cách nói đùa rất phổ biến: 我又犯拖延症了。"}, {"s": 2, "w": "完美主义", "py": "wánměi zhǔyì", "hv": "hoàn mỹ chủ nghĩa", "pos": "danh từ", "ex": "她是一个<b>完美主义</b>者，一份报告要改十几遍才满意，所以常常加班到很晚。", "expy": "Tā shì yí ge wánměi zhǔyì zhě, yí fèn bàogào yào gǎi shí jǐ biàn cái mǎnyì, suǒyǐ chángcháng jiābān dào hěn wǎn.", "m": "chủ nghĩa cầu toàn", "mn": "Người cầu toàn: 完美主义者.", "gc": "完美 (hoàn mỹ) + 主义 (chủ nghĩa, -ism), giống 乐观主义, 个人主义", "ex2": "认真是好事，但是太<b>完美主义</b>的话，人会很累，也很容易拖延。", "ex2py": "Rènzhēn shì hǎoshì, dànshì tài wánměi zhǔyì dehuà, rén huì hěn lèi, yě hěn róngyì tuōyán.", "col": [["完美主义者", "người cầu toàn"], ["追求完美", "theo đuổi sự hoàn hảo"], ["十全十美", "mười phân vẹn mười"], ["有完美主义倾向", "có xu hướng cầu toàn"]], "ant": [["接受不完美", "chấp nhận sự không hoàn hảo"]], "cmp": [["认真", "rènzhēn", "chăm chỉ, cẩn thận – nghĩa tích cực."], ["追求完美", "zhuīqiú wánměi", "cụm động từ \"theo đuổi hoàn hảo\", có thể khen hoặc chê."]], "err": [["她是一个完美人。", "她是一个完美主义者。", "完美的人 là \"người hoàn hảo\", nghĩa khác hẳn \"người cầu toàn\"."]], "id": [["金无足赤，人无完人", "jīn wú zú chì, rén wú wán rén", "vàng không ròng tuyệt đối, người không ai hoàn hảo"]], "cul": "Liên hệ bài: người tự quan tâm ít bị kiểu cầu toàn không lành mạnh."}, {"s": 2, "w": "动机", "py": "dòngjī", "hv": "động cơ", "pos": "danh từ", "ex": "我学中文的<b>动机</b>很简单：一开始是为了工作，后来是因为真的喜欢中国文化。", "expy": "Wǒ xué Zhōngwén de dòngjī hěn jiǎndān: yì kāishǐ shì wèile gōngzuò, hòulái shì yīnwèi zhēn de xǐhuan Zhōngguó wénhuà.", "m": "động cơ (lý do bên trong)", "mn": "Lý do thúc đẩy một người làm việc gì.", "gc": "动 (động) + 机 (cơ – then chốt)", "ex2": "面试的时候，经理问我申请这份工作的<b>动机</b>是什么。", "ex2py": "Miànshì de shíhou, jīnglǐ wèn wǒ shēnqǐng zhè fèn gōngzuò de dòngjī shì shénme.", "col": [["学习动机", "động cơ học tập"], ["动机很强", "động cơ rất mạnh"], ["缺乏动机", "thiếu động cơ"], ["动机不纯", "động cơ không trong sáng"]], "ant": [], "cmp": [["动力", "dònglì", "động lực – sức thúc đẩy: 学习的动力. Người Việt hay nhầm hai từ này."], ["目的", "mùdì", "mục đích: 我来中国的目的是学中文。"]], "err": [["这辆车的动机坏了。", "这辆车的发动机坏了。", "\"Động cơ\" xe máy, ô tô là 发动机; 动机 chỉ có nghĩa lý do bên trong."]], "id": [["醉翁之意不在酒", "zuì wēng zhī yì bú zài jiǔ", "ý ông say không ở rượu – mục đích thật nằm ở chỗ khác"]], "cul": "Liên hệ bài: 动机 học tập của người tự quan tâm là muốn tiến bộ, không phải sợ bị đánh giá."}, {"s": 2, "w": "自尊心", "py": "zìzūnxīn", "hv": "tự tôn tâm", "pos": "danh từ", "ex": "他的<b>自尊心</b>很强，即使遇到困难，也不愿意开口请别人帮忙。", "expy": "Tā de zìzūnxīn hěn qiáng, jíshǐ yùdào kùnnan, yě bú yuànyì kāikǒu qǐng biérén bāngmáng.", "m": "lòng tự trọng", "mn": "Hay đi với 强 hoặc 受伤.", "gc": "自尊 (tự tôn – tự trọng) + 心 (tâm – lòng)", "ex2": "别当着同事的面批评他，他的<b>自尊心</b>会受伤的。", "ex2py": "Bié dāngzhe tóngshì de miàn pīpíng tā, tā de zìzūnxīn huì shòushāng de.", "col": [["自尊心很强", "lòng tự trọng rất cao"], ["伤了……的自尊心", "làm tổn thương lòng tự trọng của…"], ["自尊心受伤", "lòng tự trọng bị tổn thương"], ["保护自尊心", "giữ thể diện, bảo vệ lòng tự trọng"]], "ant": [["自卑", "zìbēi – tự ti"]], "cmp": [["面子", "miànzi", "thể diện trước người khác: 要面子, 丢面子."], ["自信", "zìxìn", "tự tin vào khả năng của mình."]], "err": [["他的自尊心很高。", "他的自尊心很强。", "Tiếng Việt nói \"cao\", tiếng Trung dùng 强."]], "id": [["士可杀不可辱", "shì kě shā bù kě rǔ", "kẻ sĩ có thể chết chứ không thể chịu nhục"]], "cul": "Liên hệ bài: 自尊心 dựa vào việc thấy mình giỏi hơn người, thất bại là tụt; 自我关怀 không cần so sánh nên vững hơn."}];
+let set=1,list=[],i=0;
+const $=id=>document.getElementById(id);
+function esc(s){return s}
+function build(){list=CARDS.filter(c=>set===0||c.s===set);i=0;render()}
+const TABS=['意思','搭配','辨析','易错','文化'];let tab=0;
+function panel(c){
+ if(tab===0)return `<div class="mean">${c.m}<small>${c.mn}</small></div>
+ <div class="kv"><span>词性</span>${c.pos}</div><div class="kv"><span>汉越音</span>${c.hv}</div><div class="kv"><span>构词</span>${c.gc}</div>
+ <div class="sec"><h3>再来一个例句</h3><div class="exzh sm">${c.ex2}</div><div class="expy">${c.ex2py}</div></div>`;
+ if(tab===1)return `<div class="sec"><h3>常用搭配</h3><div class="col">${c.col.map(x=>`<span>${x[0]}<i>${x[1]}</i></span>`).join('')}</div></div>
+ ${c.ant.length?`<div class="sec"><h3>反义</h3><div class="col">${c.ant.map(x=>`<span>${x[0]}<i>${x[1]}</i></span>`).join('')}</div></div>`:''}`;
+ if(tab===2)return `<div class="sec"><h3>${c.w} 和……有什么不一样？</h3>${c.cmp.map(x=>`<div class="idiom"><div class="z">${x[0]} <span class="p">${x[1]}</span></div><div class="v">${x[2]}</div></div>`).join('')}</div>`;
+ if(tab===3)return `<div class="sec"><h3>越南学生常见错误</h3>${c.err.map(x=>`<div class="err"><div class="bad">✗ ${x[0]}</div><div class="good">✓ ${x[1]}</div><div class="v">${x[2]}</div></div>`).join('')}</div>`;
+ return `${c.id.length?`<div class="sec"><h3>成语 · 俗语</h3>${c.id.map(x=>`<div class="idiom"><div class="z">${x[0]}</div><div class="p">${x[1]}</div><div class="v">${x[2]}</div></div>`).join('')}</div>`:''}
+ ${c.cul?`<div class="sec"><h3>小知识</h3><div class="note">${c.cul}</div></div>`:''}`;
+}
+function render(keep){
+ const c=list[i];
+ if(!keep){$('scene').classList.remove('back');tab=0}
+ $('front').innerHTML=`<div class="tag">第${c.s===1?'一':'二'}组 · ${i+1}/${list.length}</div>
+ <div class="word">${c.w}</div><div class="py">${c.py}</div>
+ <div class="ex"><div class="exlab">例句</div><div class="exzh">${c.ex}</div><div class="expy">${c.expy}</div></div>
+ <div class="hint">点一下看意思</div>`;
+ $('back').innerHTML=`<div class="bhead"><div><div class="bw">${c.w}</div><div class="bp">${c.py}</div></div><button class="btn sm" id="flipBack">↺ 翻回正面</button></div>
+ <div class="tabs">${TABS.map((t,k)=>`<button data-t="${k}" class="${k===tab?'on':''}">${t}</button>`).join('')}</div>
+ <div class="tbody">${panel(c)}</div>`;
+ $('flipBack').onclick=e=>{e.stopPropagation();flip()};
+ $('back').querySelectorAll('.tabs button').forEach(b=>b.onclick=e=>{e.stopPropagation();tab=+b.dataset.t;render(true)});
+ $('count').textContent=`${i+1} / ${list.length}`;
+ $('bar').style.width=((i+1)/list.length*100)+'%';
+}
+function flip(){$('scene').classList.toggle('back')}
+function go(d){i=(i+d+list.length)%list.length;render()}
+$('front').addEventListener('click',flip);
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('shuffle').onclick=()=>{for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]}i=0;render()};
+$('pyBtn').onclick=e=>{document.body.classList.toggle('hidepy');const on=document.body.classList.contains('hidepy');e.target.classList.toggle('on',on);e.target.textContent=on?'显示例句拼音':'隐藏例句拼音'};
+document.querySelectorAll('#sets button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sets button').forEach(x=>x.classList.remove('on'));b.classList.add('on');set=+b.dataset.s;build()});
+document.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+build();
+</script>
+</body>
+</html>
